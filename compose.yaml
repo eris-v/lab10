@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    container_name: course-hub-api
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://database:27017/hive
+    depends_on:
+      - database
+    restart: unless-stopped
+
+  database:
+    image: mongo:7
+    container_name: course-hub-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - coursehub-db:/data/db
+    restart: unless-stopped
+
+volumes:
+  coursehub-db:
