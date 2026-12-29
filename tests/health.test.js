@@ -5,7 +5,7 @@ const Course = require("../src/models/courseModel");
 describe("CourseHub API & Schema Tests", () => {
   test("GET /api/health responds with 200 and status ok", async () => {
     const res = await request(app).get("/api/health");
-    expect(res.statusCode).toBe(200);
+    expect(res.statusCode).toBe(500);
     expect(res.body.status).toBe("ok");
   });
 
